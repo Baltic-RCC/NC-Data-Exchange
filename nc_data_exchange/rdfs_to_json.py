@@ -143,7 +143,7 @@ def convert(rdfs_paths: List[str], output_directory: str | None = None):
         for concrete_class in concrete_classes_list(data=profile_data):
 
             # Define class namespace, name and meta
-            class_namespace, class_name = concrete_class.split("#")
+            class_namespace, _, class_name = concrete_class.rpartition("#")
             class_meta = profile_data.get_object_data(concrete_class).to_dict()
             if class_namespace == "":
                 class_namespace = cim_namespace
@@ -183,7 +183,7 @@ def convert(rdfs_paths: List[str], output_directory: str | None = None):
                     continue
 
                 # If it is used association or regular parameter, then we need the name and namespace
-                parameter_namespace, parameter_name = parameter.split("#")
+                parameter_namespace, _, parameter_name = parameter.rpartition("#")
 
                 if parameter_namespace == "":
                     parameter_namespace = cim_namespace
@@ -211,7 +211,7 @@ def convert(rdfs_paths: List[str], output_directory: str | None = None):
 
                     # If regular parameter
                     if str(data_type) != "nan":
-                        data_type_namespace, data_type_name = data_type.split("#")
+                        data_type_namespace, _, data_type_name = data_type.rpartition("#")
                         data_type_meta = data.get_object_data(data_type).to_dict()
 
                         if data_type_namespace == "":
@@ -240,7 +240,7 @@ def convert(rdfs_paths: List[str], output_directory: str | None = None):
                         values = profile_data.query(f"VALUE == '{parameter_dict['range']}' and KEY == 'type'").ID.tolist()
 
                         for value in values:
-                            value_namespace, value_name = value.split("#")
+                            value_namespace, _, value_name = value.rpartition("#")
                             value_meta = data.get_object_data(value).to_dict()
 
                             if value_namespace == "":
